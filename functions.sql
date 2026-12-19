@@ -1,5 +1,5 @@
 -- запис на курс
-CREATE OR REPLACE FUNCTION online_courses.zapisat_studenta(
+CREATE FUNCTION online_courses.zapisat_studenta(
     student_id INT,
     kurs_id INT,
     oplata VARCHAR(67) DEFAULT 'pending'
@@ -30,7 +30,7 @@ $$;
 
 
 -- сдать задание функция
-CREATE OR REPLACE FUNCTION online_courses.sdat_zadanie(
+CREATE FUNCTION online_courses.sdat_zadanie(
     student_id INT,
     zadanie_id INT,
     fayl JSON
@@ -62,7 +62,7 @@ $$;
 
 
 -- процент сданых заданий по курсу
-CREATE OR REPLACE FUNCTION online_courses.progress_po_kursu(
+CREATE FUNCTION online_courses.progress_po_kursu(
     student_id INT,
     kurs_id INT
 )
@@ -83,7 +83,7 @@ $$;
 
 
 -- закрыт ли модуль
-CREATE OR REPLACE FUNCTION online_courses.modul_zakryt(
+CREATE FUNCTION online_courses.modul_zakryt(
     student_id INT,
     modul_id INT
 )
@@ -107,7 +107,7 @@ $$;
 
 
 -- сертификат
-CREATE OR REPLACE FUNCTION online_courses.vydat_sertifikat(
+CREATE FUNCTION online_courses.vydat_sertifikat(
     student_id INT,
     kurs_id INT,
     skan JSON
