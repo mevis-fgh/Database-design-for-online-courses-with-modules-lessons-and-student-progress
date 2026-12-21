@@ -6,9 +6,9 @@
 Костригина Марина
 
 за основу промта для наполнения бд были взяты примеры с сайта https://petr-panda.ru/prompty-dlya-administratora-baz-dannyh/ (8) пункт. метаданные модели:
-# Your patch layer for this dsh profile, applied after every bundle layer:
-# a top-level YAML array of loader patch entries (id-targeted config
-# overrides, disables, and insert lists; `!!js` expressions allowed).
+ Your patch layer for this dsh profile, applied after every bundle layer:
+ a top-level YAML array of loader patch entries (id-targeted config
+ overrides, disables, and insert lists; `!!js` expressions allowed).
 - id: agent-default-model
   name: "@deepseek-ai/dsh-agent-default-model"
   config:
