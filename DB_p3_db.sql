@@ -5,11 +5,13 @@ CREATE TABLE online_courses.creator (
     First_name VARCHAR(250) NOT NULL,
     Last_name VARCHAR(250) NOT NULL,
     Email VARCHAR(250) NOT NULL UNIQUE
+        CONSTRAINT email_ok CHECK (Email ~* '^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$')
 );
 CREATE TABLE online_courses.course (
     CourseID SERIAL PRIMARY KEY,
     CreatorID INT REFERENCES online_courses.creator(CreatorID),
-    Cost REAL NOT NULL,
+    Cost REAL NOT NULL
+        CONSTRAINT cost_ok CHECK (Cost > 0),
     Title VARCHAR(250) NOT NULL,
     Description VARCHAR(250) NOT NULL
 );
@@ -35,7 +37,8 @@ CREATE TABLE online_courses.student (
     StudentID SERIAL PRIMARY KEY,
     First_name VARCHAR(250) NOT NULL,
     Last_name VARCHAR(250) NOT NULL,
-    Email VARCHAR(250) NOT NULL,
+    Email VARCHAR(250) NOT NULL
+        CONSTRAINT email_ok CHECK (Email ~* '^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$'),
     Registration_date TIMESTAMPTZ NOT NULL
 );
 CREATE TABLE online_courses.feedback (
@@ -51,6 +54,9 @@ CREATE TABLE online_courses.record (
     CourseID INT NOT NULL REFERENCES online_courses.course(CourseID),
     Enrollment_date TIMESTAMPTZ NOT NULL,
     Payment_status VARCHAR(20) NOT NULL
+        CONSTRAINT status_ok CHECK (
+            Payment_status IN ('pending', 'paid', 'refunded', 'cancelled', 'failed')
+        )
 );
 CREATE TABLE online_courses.task_check (
     TaskID INT REFERENCES online_courses.task_description(TaskID),
@@ -76,7 +82,8 @@ CREATE TABLE online_courses.rate (
     StudentID INT REFERENCES online_courses.student(StudentID),
     CreatorID INT REFERENCES online_courses.creator(CreatorID),
     ProgressID INT REFERENCES online_courses.progress(ProgressID),
-    Score SMALLINT NOT NULL,
+    Score SMALLINT NOT NULL 
+         CONSTRAINT score_ok CHECK (Score BETWEEN 0 AND 100),
     Comment VARCHAR(1000) NOT NULL,
     Rate_date TIMESTAMPTZ NOT NULL,
     FOREIGN KEY (TaskID, StudentID) REFERENCES online_courses.task_check(TaskID, StudentID)
